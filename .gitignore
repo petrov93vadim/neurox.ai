@@ -1,0 +1,12 @@
+AGENTS.md
+GEMINI.md
+New Text Document.txt
+правки.txt
+assets/img/raw/
+validate_site.py
+qa_page_tester.py
+qa_screenshots/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

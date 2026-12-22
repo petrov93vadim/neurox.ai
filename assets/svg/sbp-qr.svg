@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
+  <rect width="240" height="240" rx="20" fill="#FFFFFF"/>
+  <g fill="#05070B">
+    <!-- Top-Left Finder -->
+    <rect x="24" y="24" width="49" height="49" rx="6"/>
+    <rect x="31" y="31" width="35" height="35" rx="3" fill="#FFFFFF"/>
+    <rect x="38" y="38" width="21" height="21" rx="2"/>
+    <!-- Top-Right Finder -->
+    <rect x="167" y="24" width="49" height="49" rx="6"/>
+    <rect x="174" y="31" width="35" height="35" rx="3" fill="#FFFFFF"/>
+    <rect x="181" y="38" width="21" height="21" rx="2"/>
+    <!-- Bottom-Left Finder -->
+    <rect x="24" y="167" width="49" height="49" rx="6"/>
+    <rect x="31" y="174" width="35" height="35" rx="3" fill="#FFFFFF"/>
+    <rect x="38" y="181" width="21" height="21" rx="2"/>
+    <!-- Timing & Alignment -->
+    <rect x="82" y="24" width="7" height="7"/><rect x="96" y="24" width="7" height="7"/><rect x="110" y="24" width="14" height="7"/><rect x="131" y="24" width="7" height="7"/><rect x="145" y="24" width="14" height="7"/>
+    <rect x="82" y="38" width="14" height="7"/><rect x="103" y="38" width="7" height="7"/><rect x="117" y="38" width="14" height="7"/><rect x="138" y="38" width="7" height="7"/><rect x="152" y="38" width="7" height="7"/>
+    <rect x="89" y="52" width="7" height="7"/><rect x="103" y="52" width="14" height="7"/><rect x="124" y="52" width="7" height="7"/><rect x="138" y="52" width="14" height="7"/>
+    <rect x="82" y="66" width="7" height="7"/><rect x="96" y="66" width="7" height="7"/><rect x="110" y="66" width="14" height="7"/><rect x="124" y="66" width="7" height="7"/><rect x="138" y="66" width="7" height="7"/><rect x="152" y="66" width="7" height="7"/>
+    <!-- Left Band -->
+    <rect x="24" y="82" width="7" height="7"/><rect x="38" y="82" width="14" height="7"/><rect x="59" y="82" width="7" height="7"/>
+    <rect x="31" y="96" width="7" height="7"/><rect x="45" y="96" width="14" height="7"/><rect x="66" y="96" width="7" height="7"/>
+    <rect x="24" y="110" width="14" height="7"/><rect x="45" y="110" width="7" height="7"/><rect x="59" y="110" width="14" height="7"/>
+    <rect x="24" y="124" width="7" height="7"/><rect x="38" y="124" width="14" height="7"/><rect x="66" y="124" width="7" height="7"/>
+    <rect x="31" y="138" width="14" height="7"/><rect x="52" y="138" width="7" height="7"/><rect x="66" y="138" width="7" height="7"/>
+    <rect x="24" y="152" width="7" height="7"/><rect x="38" y="152" width="7" height="7"/><rect x="52" y="152" width="14" height="7"/>
+    <!-- Right & Bottom Data -->
+    <rect x="167" y="82" width="14" height="7"/><rect x="188" y="82" width="7" height="7"/><rect x="202" y="82" width="14" height="7"/>
+    <rect x="174" y="96" width="7" height="7"/><rect x="188" y="96" width="14" height="7"/><rect x="209" y="96" width="7" height="7"/>
+    <rect x="167" y="110" width="7" height="7"/><rect x="181" y="110" width="14" height="7"/><rect x="202" y="110" width="14" height="7"/>
+    <rect x="174" y="124" width="14" height="7"/><rect x="195" y="124" width="7" height="7"/><rect x="209" y="124" width="7" height="7"/>
+    <rect x="167" y="138" width="14" height="7"/><rect x="188" y="138" width="7" height="7"/><rect x="202" y="138" width="14" height="7"/>
+    <rect x="167" y="152" width="7" height="7"/><rect x="181" y="152" width="7" height="7"/><rect x="195" y="152" width="14" height="7"/>
+    <!-- Center Surround -->
+    <rect x="82" y="82" width="14" height="7"/><rect x="103" y="82" width="7" height="7"/><rect x="131" y="82" width="7" height="7"/><rect x="145" y="82" width="14" height="7"/>
+    <rect x="82" y="152" width="7" height="7"/><rect x="96" y="152" width="14" height="7"/><rect x="131" y="152" width="14" height="7"/><rect x="152" y="152" width="7" height="7"/>
+    <!-- Bottom Center & Right -->
+    <rect x="82" y="167" width="14" height="7"/><rect x="103" y="167" width="14" height="7"/><rect x="124" y="167" width="7" height="7"/><rect x="138" y="167" width="14" height="7"/>
+    <rect x="82" y="181" width="7" height="7"/><rect x="96" y="181" width="7" height="7"/><rect x="117" y="181" width="14" height="7"/><rect x="145" y="181" width="7" height="7"/>
+    <rect x="89" y="195" width="14" height="7"/><rect x="110" y="195" width="7" height="7"/><rect x="124" y="195" width="14" height="7"/><rect x="145" y="195" width="14" height="7"/>
+    <rect x="82" y="209" width="7" height="7"/><rect x="96" y="209" width="14" height="7"/><rect x="117" y="209" width="7" height="7"/><rect x="138" y="209" width="7" height="7"/><rect x="152" y="209" width="7" height="7"/>
+    <!-- Bottom-Right Alignment -->
+    <rect x="167" y="167" width="35" height="35" rx="4"/>
+    <rect x="174" y="174" width="21" height="21" rx="2" fill="#FFFFFF"/>
+    <rect x="181" y="181" width="7" height="7" rx="1"/>
+    <rect x="209" y="167" width="7" height="14"/><rect x="209" y="188" width="7" height="14"/><rect x="167" y="209" width="14" height="7"/><rect x="188" y="209" width="14" height="7"/><rect x="209" y="209" width="7" height="7"/>
+  </g>
+  <!-- Center SBP Badge -->
+  <rect x="97" y="97" width="46" height="46" rx="12" fill="#FFFFFF"/>
+  <rect x="100" y="100" width="40" height="40" rx="10" fill="#0B101D"/>
+  <path d="M114 109L122 115L114 119L108 114L114 109Z" fill="#10B981"/>
+  <path d="M126 109L132 114L126 119L118 115L126 109Z" fill="#06B6D4"/>
+  <path d="M114 131L108 126L114 121L122 125L114 131Z" fill="#6366F1"/>
+  <path d="M126 131L118 125L126 121L132 126L126 131Z" fill="#F59E0B"/>
+  <polygon points="120,114.5 125.5,120 120,125.5 114.5,120" fill="#F8FAFC"/>
+</svg>
