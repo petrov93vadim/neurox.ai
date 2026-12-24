@@ -182,13 +182,13 @@
     var success = document.getElementById('start-modal-success');
 
     if (modelOut) {
-      modelOut.textContent = modelName || 'Все 100+ моделей (Free старт)';
+      modelOut.textContent = modelName || 'Все 100+ моделей (бесплатный старт)';
     }
     var promo = window.NX && window.NX.analytics ? window.NX.analytics.getPromo() : '';
     if (promoOut) {
       if (promo) {
         promoOut.classList.remove('hidden');
-        promoOut.textContent = 'Промокод ' + promo + ': +300К бонусных токенов на тест и −15% на первую оплату (7 дней)';
+        promoOut.textContent = 'Промокод ' + promo + ': +300К бонусных токенов на тест и −15% на первый месяц (код действует 7 дней)';
       } else {
         promoOut.classList.add('hidden');
       }
@@ -212,9 +212,10 @@
     if (form) form.classList.add('hidden');
     if (success) {
       success.classList.remove('hidden');
+      var via = providerLabel === 'e-mail' ? 'Вход по e-mail выполнен!' : 'Вход через ' + providerLabel + ' выполнен!';
       success.textContent = promo
-        ? 'Вход через ' + providerLabel + ' выполнен! Активирован стартовый баланс 100К + 300К бонусных токенов по промокоду ' + promo + '.'
-        : 'Вход через ' + providerLabel + ' выполнен! Начислено 100К стартовых токенов без привязки карты.';
+        ? via + ' Активирован стартовый баланс 100К + 300К бонусных токенов по промокоду ' + promo + '.'
+        : via + ' Начислено 100К стартовых токенов без привязки карты.';
       if (window.NX && window.NX.typografRoot) {
         window.NX.typografRoot(success);
       }
@@ -242,11 +243,11 @@
     if (qrBlock && altNote) {
       if (activePayMethod === 'sbp') {
         qrBlock.classList.remove('hidden');
-        altNote.textContent = 'Отсканируйте QR-код СБП камерой телефона — мгновенное зачисление токенов (комиссия 0%).';
+        altNote.textContent = 'Отсканируйте QR-код СБП камерой телефона — зачисление за 10 секунд (комиссия 0%).';
         if (submitBtn) submitBtn.textContent = 'Оплатить по СБП';
       } else if (activePayMethod === 'sberpay') {
         qrBlock.classList.add('hidden');
-        altNote.textContent = 'Мгновенное подтверждение через пуш-уведомление в СберБанк Онлайн.';
+        altNote.textContent = 'Быстрое подтверждение через пуш-уведомление в СберБанк Онлайн.';
         if (submitBtn) submitBtn.textContent = 'Оплатить через SberPay';
       } else if (activePayMethod === 'tpay') {
         qrBlock.classList.add('hidden');
@@ -254,7 +255,7 @@
         if (submitBtn) submitBtn.textContent = 'Оплатить через T-Pay';
       } else {
         qrBlock.classList.add('hidden');
-        altNote.textContent = 'Безопасная оплата через MIR Pay и картами банков РФ: Мир, Visa, Mastercard.';
+        altNote.textContent = 'Безопасная оплата через Mir Pay и картами банков РФ (Мир, Visa, Mastercard).';
         if (submitBtn) submitBtn.textContent = 'Перейти к оплате картой РФ';
       }
       if (window.NX && window.NX.typografRoot) {
@@ -306,15 +307,17 @@
     if (titleEl) {
       if (plan.billingType === 'one_time') {
         titleEl.textContent = 'Разовый пакет ' + plan.name + ' (несгораемый баланс)';
+      } else if (activePayAnnual && calc.promoCode) {
+        titleEl.textContent = 'Тариф ' + plan.name + ' (годовой, −15% и ещё −10% по коду)';
       } else {
-        titleEl.textContent = 'Тариф ' + plan.name + (activePayAnnual ? ' (Годовой −15%)' : ' (Месячный)');
+        titleEl.textContent = 'Тариф ' + plan.name + (activePayAnnual ? ' (годовой, −15%)' : ' (помесячно)');
       }
     }
     if (amountEl) {
       amountEl.textContent = cfg.formatRub(amountToPay);
     }
     if (tokensEl) {
-      tokensEl.textContent = plan.tokenLabel + (calc.bonusTokens > 0 ? ' + 300К бонусных по ' + calc.promoCode : '');
+      tokensEl.textContent = plan.tokenLabel + (calc.bonusTokens > 0 ? ', +300К бонусных токенов по промокоду ' + calc.promoCode : '');
     }
     if (formEl) formEl.classList.remove('hidden');
     if (doneEl) doneEl.classList.add('hidden');
@@ -503,7 +506,7 @@
     if (startForm) {
       startForm.addEventListener('submit', function (ev) {
         ev.preventDefault();
-        completeOneClickAuth('E-mail');
+        completeOneClickAuth('e-mail');
       });
     }
 
@@ -525,8 +528,12 @@
       var receiptOut = document.getElementById('pay-success-receipt');
       if (formEl) formEl.classList.add('hidden');
       if (doneEl) doneEl.classList.remove('hidden');
+      var successTitleEl = document.getElementById('pay-success-title');
+      if (successTitleEl) {
+        successTitleEl.textContent = 'Заявка на оплату сформирована (' + sourceLabel + ')';
+      }
       if (receiptOut && receiptEmail) {
-        receiptOut.textContent = 'Сформирован платёж на сумму ' + (window.NX_CONFIG ? window.NX_CONFIG.formatRub(currentPayAmount) : currentPayAmount + ' ₽') + ' (' + sourceLabel + '). После подтверждения в банке кассовый чек 54-ФЗ будет отправлен на ' + (receiptEmail.value || 'client@neurox.ai') + '.';
+        receiptOut.textContent = 'Сформирован платёж на сумму ' + (window.NX_CONFIG ? window.NX_CONFIG.formatRub(currentPayAmount) : currentPayAmount + ' ₽') + ', способ: ' + sourceLabel + '. После подтверждения в банке кассовый чек по 54-ФЗ будет отправлен на ' + (receiptEmail.value || 'client@neurox.ai') + '.';
         if (window.NX && window.NX.typografRoot) {
           window.NX.typografRoot(receiptOut);
         }
@@ -544,16 +551,18 @@
       payForm.addEventListener('submit', function (ev) {
         ev.preventDefault();
         var methodTitle = activePayMethod === 'sbp'
-          ? 'СБП (QR-код, 0%)'
-          : activePayMethod === 'card_rf'
-            ? 'Карта РФ (Мир / Visa / Mastercard)'
-            : activePayMethod.toUpperCase();
+          ? 'СБП по QR-коду, комиссия 0%'
+          : activePayMethod === 'sberpay'
+            ? 'SberPay'
+            : activePayMethod === 'tpay'
+              ? 'T-Pay'
+              : 'карта РФ (Мир, Visa, Mastercard)';
         initiatePaymentFlow(methodTitle);
       });
     }
     if (mobileBankBtn) {
       mobileBankBtn.addEventListener('click', function () {
-        initiatePaymentFlow('СБП (приложение банка)');
+        initiatePaymentFlow('СБП в приложении банка, комиссия 0%');
       });
     }
 

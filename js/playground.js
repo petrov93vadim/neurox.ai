@@ -7,22 +7,22 @@
   var activeChatModel = 'claude';
   var heroMode = window.innerWidth < 768 ? 'mobile' : 'desktop';
   var pgMode = window.innerWidth < 768 ? 'mobile' : 'desktop';
-  var veoPlaying = true;
+  var veoPlaying = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var pgInViewport = true;
   var toastTimer = 0;
 
   var PRESET_MODEL_MAP = {
-    claude: 'Claude Opus 5.5 • ChatGPT 5.5 • Gemini 3.1 Pro',
-    nanobanana: 'Nano Banana Pro',
-    veo: 'Google Veo 3.1 / Kling 2.6',
-    gemini: 'Gemini 3.1 Pro'
+    claude: 'Claude Opus 5.6, GPT-6.3 Astra, Gemini 4 Neon',
+    nanobanana: 'Nano Banana 3',
+    veo: 'Google Veo 3.1 / Kling 4.0',
+    gemini: 'Gemini 4 Neon'
   };
 
   var CHAT_RESPONSES = {
     claude: {
-      badge: 'Claude Opus 5.5 • Код и архитектура',
-      time: '1.2 сек',
-      cost: '5К токенов (~1,95 ₽)',
+      badge: 'Claude Opus 5.6, код и архитектура',
+      time: '1,2 сек',
+      cost: '~12К токенов',
       code:
         'function calcCreatorOffer(baseRub, isAnnual, promoCode) {\n'
         + '  const step1 = isAnnual ? Math.round(baseRub * 0.85) : baseRub;\n'
@@ -34,19 +34,19 @@
         + '// Pro (1 490 ₽) + MOTION15: 1 267 ₽ | +300К бонусных токенов'
     },
     chatgpt: {
-      badge: 'ChatGPT 5.5 • План и формулы KPI',
-      time: '0.9 сек',
-      cost: '5К токенов (~1,95 ₽)',
+      badge: 'GPT-6.3 Astra, план и формулы KPI',
+      time: '0,9 сек',
+      cost: '~5К токенов',
       code:
         '// Тот же контекст диалога — переключение в 1 клик:\n'
-        + '1. Воронка: YouTube/VK/Telegram -> Вход VK ID / Яндекс ID -> СБП\n'
-        + '2. Конверсия в старт: +300К бонусных токенов (активация 7 дней)\n'
-        + '3. Честная цена токенов: Claude Sonnet 5.5 — 217 / 1 088 ₽ за 1М'
+        + '1. Воронка: YouTube/VK/Telegram -> Вход VK ID, Яндекс ID, Telegram или e-mail -> СБП\n'
+        + '2. Конверсия в старт: +300К бонусных токенов (код действует 7 дней)\n'
+        + '3. API-тарифы в рублях: Claude Sonnet 5.6 — 217 / 1 088 ₽ за 1М'
     },
     gemini: {
-      badge: 'Gemini 3.1 Pro • Сводка таблицы и SQL',
-      time: '1.1 сек',
-      cost: '8К токенов (~3,92 ₽)',
+      badge: 'Gemini 4 Neon, сводка таблицы и SQL',
+      time: '1,1 сек',
+      cost: '~8К токенов',
       code:
         'SELECT utm_source, promo,\n'
         + '  COUNT(*) FILTER (WHERE goal = \'auth_success\') AS auths,\n'
@@ -115,7 +115,7 @@
 
       var speed = document.createElement('span');
       speed.className = 'text-xs text-slate-400 tabular-nums shrink-0';
-      speed.textContent = m.contextWindow ? (m.contextWindow + ' • ' + m.speed) : m.speed;
+      speed.textContent = m.contextWindow ? (m.contextWindow + ', ' + m.speed) : m.speed;
 
       top.appendChild(badge);
       top.appendChild(speed);
@@ -129,12 +129,8 @@
       desc.textContent = m.desc;
 
       var costLine = document.createElement('div');
-      costLine.className = 'text-xs text-cyan-300/95 font-medium tabular-nums mb-1';
-      costLine.textContent = m.tokenPriceHint ? ('Прайс: ' + m.tokenPriceHint) : ('Расход: ' + m.cost);
-
-      var creditLine = document.createElement('div');
-      creditLine.className = 'text-[11px] text-slate-400 tabular-nums mb-2';
-      creditLine.textContent = 'Расход: ' + m.cost;
+      costLine.className = 'text-xs text-cyan-300/95 font-medium tabular-nums mb-2';
+      costLine.textContent = 'Расход: ' + m.cost;
 
       var ctaWrap = document.createElement('div');
       ctaWrap.className = 'mt-auto pt-3';
@@ -160,7 +156,6 @@
       card.appendChild(title);
       card.appendChild(desc);
       card.appendChild(costLine);
-      card.appendChild(creditLine);
       card.appendChild(ctaWrap);
       grid.appendChild(card);
     }
@@ -386,7 +381,6 @@
 
   function syncVeoPlayback() {
     var animEl = document.getElementById('veo-preview-anim');
-    var dotEl = document.getElementById('veo-live-dot');
     var badgeEl = document.getElementById('veo-status-badge');
     if (!animEl) {
       return;
@@ -398,11 +392,8 @@
     if (animEl.getAttribute('src') !== targetSrc) {
       animEl.setAttribute('src', targetSrc);
     }
-    if (dotEl) {
-      dotEl.className = veoPlaying ? 'w-2 h-2 rounded-full bg-emerald-400' : 'w-2 h-2 rounded-full bg-amber-400';
-    }
     if (badgeEl) {
-      badgeEl.textContent = veoPlaying ? '10.0s • WebP Loop' : 'Пауза • Стоп-кадр';
+      badgeEl.textContent = veoPlaying ? '8 сек, WebP' : 'Пауза, стоп-кадр';
     }
   }
 
@@ -431,7 +422,7 @@
 
     var activeModelLabel = document.getElementById('pg-active-model');
     if (activeModelLabel) {
-      activeModelLabel.textContent = PRESET_MODEL_MAP[activePreset] || 'Google Veo 3.1 / Kling 2.6';
+      activeModelLabel.textContent = PRESET_MODEL_MAP[activePreset] || 'Google Veo 3.1 / Kling 4.0';
     }
 
     syncVeoPlayback();
@@ -632,7 +623,7 @@
     var pgLaunchBtn = document.getElementById('pg-launch-btn');
     if (pgLaunchBtn) {
       pgLaunchBtn.addEventListener('click', function () {
-        var modelName = PRESET_MODEL_MAP[activePreset] || 'Nano Banana Pro';
+        var modelName = PRESET_MODEL_MAP[activePreset] || 'Nano Banana 3';
         if (window.NX && window.NX.app) {
           window.NX.app.openStartModal(modelName);
         }
@@ -641,6 +632,7 @@
 
     var veoToggleBtn = document.getElementById('veo-toggle-btn');
     if (veoToggleBtn) {
+      veoToggleBtn.textContent = veoPlaying ? 'Пауза' : 'Воспроизвести';
       veoToggleBtn.addEventListener('click', function () {
         veoPlaying = !veoPlaying;
         veoToggleBtn.textContent = veoPlaying ? 'Пауза' : 'Воспроизвести';

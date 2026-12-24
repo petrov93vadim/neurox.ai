@@ -64,7 +64,7 @@
       } else if (plan.billingType === 'one_time') {
         unitEl.textContent = '/ разово';
       } else {
-        unitEl.textContent = '/ мес';
+        unitEl.textContent = '/мес';
       }
 
       priceLine.appendChild(priceVal);
@@ -95,7 +95,7 @@
       if (plan.billingType === 'free') {
         if (calc.bonusTokens > 0) {
           subLine.className += 'font-medium text-emerald-300';
-          subLine.textContent = '+300К бонусных токенов по ' + calc.promoCode + ' (7 дн.)';
+          subLine.textContent = '+300К бонусных токенов по коду ' + calc.promoCode;
         } else {
           subLine.className += 'text-slate-400';
           subLine.textContent = 'Промокод добавит +300К бонусных токенов';
@@ -103,23 +103,23 @@
       } else if (plan.billingType === 'one_time') {
         if (calc.bonusTokens > 0) {
           subLine.className += 'font-medium text-emerald-300';
-          subLine.textContent = 'Несгораемый • +300К токенов по ' + calc.promoCode;
+          subLine.textContent = 'Несгораемый, +300К токенов по коду ' + calc.promoCode;
         } else {
           subLine.className += 'text-cyan-300';
           subLine.textContent = 'Несгораемый пакет без автосписаний';
         }
       } else if (isAnnual && calc.bonusTokens > 0) {
         subLine.className += 'font-medium text-emerald-300';
-        subLine.textContent = 'Год: ' + cfg.formatRub(calc.annualTotal) + ' • +300К бонусных токенов';
+        subLine.textContent = 'За год: ' + cfg.formatRub(calc.annualTotal) + ', +300К бонусных токенов';
       } else if (isAnnual) {
         subLine.className += 'text-cyan-300';
         subLine.textContent = 'За год: ' + cfg.formatRub(calc.annualTotal) + ' (−15%)';
       } else if (calc.bonusTokens > 0) {
         subLine.className += 'font-medium text-emerald-300';
-        subLine.textContent = '+300К токенов по коду ' + calc.promoCode + ' (7 дн.)';
+        subLine.textContent = '−15% на первый месяц, +300К по коду ' + calc.promoCode;
       } else {
         subLine.className += 'text-slate-400';
-        subLine.textContent = 'По коду: −15% и +300К бонусных токенов';
+        subLine.textContent = 'По коду: −15% на 1-й мес и +300К токенов';
       }
 
       priceWrap.appendChild(subLine);
@@ -133,11 +133,9 @@
       for (var f = 0; f < plan.features.length; f += 1) {
         var li = document.createElement('li');
         li.className = 'flex items-start gap-2';
-        var dot = document.createElement('span');
-        dot.className = 'mt-1.5 w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0';
+        li.innerHTML = '<svg class="mt-0.5 w-3.5 h-3.5 shrink-0 text-cyan-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-7.5 7.5a1 1 0 01-1.4 0L3.3 9.7a1 1 0 011.4-1.4l3.8 3.8 6.8-6.8a1 1 0 011.4 0z" clip-rule="evenodd"/></svg>';
         var txt = document.createElement('span');
         txt.textContent = plan.features[f];
-        li.appendChild(dot);
         li.appendChild(txt);
         list.appendChild(li);
       }
@@ -210,10 +208,12 @@
     if (statusEl) {
       if (activePromo) {
         statusEl.className = 'text-[11px] sm:text-xs font-medium text-emerald-300 truncate';
-        statusEl.textContent = 'Активен ' + activePromo + ': −15% + 300К бонусных токенов (7 дн.)';
+        statusEl.textContent = isAnnual
+          ? 'Активен ' + activePromo + ': −15% за год и ещё −10% по коду, +300К токенов'
+          : 'Активен ' + activePromo + ': −15% на 1-й мес и +300К токенов (код действует 7 дней)';
       } else {
         statusEl.className = 'text-[11px] sm:text-xs text-slate-400 truncate';
-        statusEl.textContent = 'Промокод даёт −15% и +300К бонусных токенов (7 дней)';
+        statusEl.textContent = 'Промокод даёт −15% на 1-й мес и +300К токенов (код действует 7 дней)';
       }
       if (window.NX && window.NX.typografRoot) {
         window.NX.typografRoot(statusEl);
@@ -336,7 +336,9 @@
 
     if (tokensOut) tokensOut.textContent = cfg.formatTokens(neededTokens);
     if (recNameOut) {
-      recNameOut.textContent = recPlan.name + ' (' + cfg.formatTokensShort(recPlan.tokens) + ' токенов)';
+      recNameOut.textContent = neededTokens > 8000000
+        ? recPlan.name + ' (8М) + пакет Start'
+        : recPlan.name + ' (' + cfg.formatTokensShort(recPlan.tokens) + ' токенов)';
     }
     if (recPriceOut) {
       if (recPlan.billingType === 'one_time') {
@@ -355,8 +357,8 @@
     var annualSaved = monthlySaved * 12;
     if (saveYearOut) saveYearOut.textContent = cfg.formatRub(annualSaved) + '/год';
     if (saveBar) {
-      var share = Math.max(6, Math.min(96, Math.round((recCalc.finalMonthly / cfg.benchmark.totalMonthly) * 100)));
-      saveBar.style.width = share + '%';
+      var savedPct = Math.max(4, Math.min(100, Math.round((1 - (recCalc.finalMonthly / cfg.benchmark.totalMonthly)) * 100)));
+      saveBar.style.width = savedPct + '%';
     }
     if (recCta) {
       recCta.setAttribute('data-rec-plan', recId);

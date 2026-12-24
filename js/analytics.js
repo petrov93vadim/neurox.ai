@@ -116,10 +116,10 @@
     var meta = cfg && state.promo ? cfg.getPromoMeta(state.promo) : null;
     if (meta) {
       bar.classList.remove('hidden');
-      barText.textContent = 'Промокод ' + meta.code + ' (' + meta.blogger + '): +300К бонусных токенов на тест и −' + meta.discountPercent + '% на первую оплату (7 дней)';
+      barText.textContent = 'Промокод ' + meta.code + ' (' + meta.blogger + '): +300К бонусных токенов на тест и −' + meta.discountPercent + '% на первый месяц (код действует 7 дней)';
       if (drawerPromo) {
         drawerPromo.classList.remove('hidden');
-        drawerPromo.textContent = 'Промокод ' + meta.code + ': −15% + 300К токенов';
+        drawerPromo.textContent = 'Промокод ' + meta.code + ': −15% и +300К токенов';
       }
     } else {
       bar.classList.add('hidden');
@@ -203,7 +203,7 @@
         for (var j = 0; j < slice.length; j += 1) {
           var item = document.createElement('div');
           item.className = 'text-[11px] font-mono text-cyan-200/90 bg-white/[0.03] rounded px-2 py-1 border border-white/[0.05] break-words';
-          item.textContent = slice[j].time + ' • ' + slice[j].event + ' ' + JSON.stringify(slice[j].payload || {});
+          item.textContent = slice[j].time + ', ' + slice[j].event + ' ' + JSON.stringify(slice[j].payload || {});
           logEl.appendChild(item);
         }
       }

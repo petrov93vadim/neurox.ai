@@ -6,7 +6,7 @@
   var PRESET_PROMOS = {
     PROMO_YT: {
       code: 'PROMO_YT',
-      blogger: 'YouTube • Интеграция автора',
+      blogger: 'YouTube, интеграция автора',
       channel: 'YouTube Creator',
       source: 'youtube',
       discountPercent: 15,
@@ -16,7 +16,7 @@
     },
     PROMO_VK: {
       code: 'PROMO_VK',
-      blogger: 'VK Видео • Интеграция автора',
+      blogger: 'VK Видео, интеграция автора',
       channel: 'VK Video Creator',
       source: 'vk',
       discountPercent: 15,
@@ -26,7 +26,7 @@
     },
     PROMO_TG: {
       code: 'PROMO_TG',
-      blogger: 'Telegram • Авторский канал',
+      blogger: 'Telegram, авторский канал',
       channel: 'Telegram Hub',
       source: 'telegram',
       discountPercent: 15,
@@ -36,7 +36,7 @@
     },
     PROMO_RT: {
       code: 'PROMO_RT',
-      blogger: 'Rutube • Видеообзор',
+      blogger: 'Rutube, видеообзор',
       channel: 'Rutube Creator',
       source: 'rutube',
       discountPercent: 15,
@@ -56,7 +56,7 @@
     },
     MOTION15: {
       code: 'MOTION15',
-      blogger: 'Макс Моушн • YouTube',
+      blogger: 'Макс Моушн, YouTube',
       channel: 'Motion Lab',
       source: 'youtube',
       discountPercent: 15,
@@ -66,7 +66,7 @@
     },
     SELLER15: {
       code: 'SELLER15',
-      blogger: 'Маркетплейс PRO • Telegram',
+      blogger: 'Маркетплейс PRO, Telegram',
       channel: 'Ozon & WB Инсайдер',
       source: 'telegram',
       discountPercent: 15,
@@ -76,7 +76,7 @@
     },
     VIBE15: {
       code: 'VIBE15',
-      blogger: 'Нейро-вайб • ВКонтакте',
+      blogger: 'Нейровайб, ВКонтакте',
       channel: 'VK Клипы & Reels',
       source: 'vk',
       discountPercent: 15,
@@ -102,7 +102,7 @@
       name: 'Free',
       billingType: 'free',
       badge: 'Без карты',
-      tagline: 'Старт в 1 клик через VK ID, Яндекс ID или Telegram',
+      tagline: 'Старт в 1 клик через VK ID, Яндекс ID, Telegram или e-mail',
       baseMonthly: 0,
       tokens: 100000,
       tokenLabel: '100К токенов + 300К по промокоду',
@@ -111,7 +111,7 @@
       features: [
         'Вход в 1 клик без привязки карты',
         '+300К бонусных токенов по коду автора',
-        'До ~80 LLM-запросов или ~20 карточек с бонусом',
+        'До 80 LLM-запросов или 20 карточек с бонусом',
         'Синхронизация ПК, смартфона и Telegram'
       ]
     },
@@ -123,14 +123,14 @@
       tagline: 'Разовый пакет Pay-as-you-go без подписки',
       baseMonthly: 290,
       tokens: 1000000,
-      tokenLabel: '1М токенов • Несгораемый',
+      tokenLabel: '1М токенов, несгораемый',
       ctaText: 'Взять за 290 ₽',
       featured: false,
       features: [
         '1 000 000 токенов без срока сгорания',
         'Claude, ChatGPT и Gemini в 1 клик',
-        'До ~50 карточек или ~200 разборов PDF',
-        'Оплата СБП 0%, MIR Pay, SberPay, T-Pay'
+        'До 50 карточек или 200 разборов PDF',
+        'СБП, Mir Pay, SberPay, T-Pay и карты РФ'
       ]
     },
     {
@@ -138,17 +138,17 @@
       name: 'Standard',
       billingType: 'subscription',
       badge: 'Для селлеров',
-      tagline: 'Карточки Ozon / WB / Я.Маркета и маркетинг',
+      tagline: 'Карточки Ozon / WB / Яндекс Маркета и маркетинг',
       baseMonthly: 990,
       tokens: 4000000,
-      tokenLabel: '4М токенов / мес',
+      tokenLabel: '4М токенов/мес',
       ctaText: 'Подключить Standard',
       featured: false,
       features: [
-        '4 000 000 токенов (до ~200 карточек Ozon/WB)',
-        'Nano Banana Pro, Midjourney, Flux 2 Pro',
-        'Озвучка ElevenLabs, Suno V5 и PDF/Excel',
-        'Остаток не сгорает + коммерческая лицензия'
+        '4 000 000 токенов (до 200 карточек Ozon / WB)',
+        'Nano Banana 3, Midjourney V9, FLUX 3.1',
+        'Озвучка ElevenLabs v4, Suno v6 и PDF/Excel',
+        'Остаток не сгорает и коммерческая лицензия'
       ]
     },
     {
@@ -159,12 +159,12 @@
       tagline: 'Видео со звуком, дизайн, код и API-доступ',
       baseMonthly: 1490,
       tokens: 8000000,
-      tokenLabel: '8М токенов / мес',
+      tokenLabel: '8М токенов/мес',
       ctaText: 'Подключить Pro',
       featured: true,
       features: [
-        '8 000 000 токенов: видео Veo 3.1, Kling 2.6, Runway',
-        'Код и аналитика: Claude Opus, GPT, Gemini',
+        '8 000 000 токенов: видео Veo 3.1, Kling 4.0, Runway',
+        'Код и аналитика: Claude Opus, ChatGPT, Gemini',
         'Единый API для Cursor, VS Code и Cline',
         'Приоритет GPU, Smart Failover и чек 54-ФЗ'
       ]
@@ -173,110 +173,101 @@
 
   var MODELS = [
     {
-      id: 'claude-opus-55',
-      name: 'Claude Opus 5.5',
+      id: 'claude-opus-56',
+      name: 'Claude Opus 5.6',
       category: 'text',
       categoryLabel: 'Текст и код',
       badge: 'Флагман кода',
       speed: '1–2 сек',
-      contextWindow: '200K',
-      tokenPriceHint: '650 ₽ / 3 250 ₽ за 1М (In/Out)',
+      contextWindow: '1М',
       cost: '~12К токенов / сложная задача',
       desc: 'Архитектура приложений, сложный рефакторинг, глубокий анализ ТЗ и чистые тексты без штампов.'
     },
     {
-      id: 'claude-sonnet-55',
-      name: 'Claude Sonnet 5.5',
+      id: 'claude-sonnet-56',
+      name: 'Claude Sonnet 5.6',
       category: 'text',
       categoryLabel: 'Текст и код',
       badge: 'Хит вайб-кодинга',
-      speed: '0.7 сек',
-      contextWindow: '200K',
-      tokenPriceHint: '217 ₽ / 1 088 ₽ за 1М (In/Out)',
-      cost: '~5К токенов (4K In + 1K Out)',
-      desc: 'Быстрый баланс цены и качества для Cursor, VS Code, сценариев Reels и постов в Telegram.'
+      speed: '0,7 сек',
+      contextWindow: '1М',
+      cost: '~5К токенов (4К In + 1К Out)',
+      desc: 'Оптимальный баланс цены и качества для Cursor, VS Code, сценариев Reels и постов в Telegram.'
     },
     {
-      id: 'chatgpt-55',
-      name: 'ChatGPT 5.5',
+      id: 'gpt-63',
+      name: 'GPT-6.3 Astra',
       category: 'text',
       categoryLabel: 'Текст и код',
       badge: 'Универсал',
-      speed: '0.9 сек',
-      contextWindow: '256K',
-      tokenPriceHint: '217 ₽ / 1 088 ₽ за 1М (In/Out)',
+      speed: '0,9 сек',
+      contextWindow: '256К',
       cost: '~5К токенов / задача',
-      desc: 'Структурное планирование, маркетинг-стратегии, таблицы и многошаговый диалог с памятью.'
+      desc: 'Структурированное планирование, маркетинг-стратегии, таблицы и многошаговый диалог с памятью.'
     },
     {
-      id: 'gemini-31-pro',
-      name: 'Gemini 3.1 Pro',
+      id: 'gemini-4-neon',
+      name: 'Gemini 4 Neon',
       category: 'text',
       categoryLabel: 'Текст и код',
-      badge: 'PDF и Excel • 2M',
-      speed: '1.1 сек',
-      contextWindow: '2M',
-      tokenPriceHint: '435 ₽ / 2 176 ₽ за 1М (In/Out)',
+      badge: 'PDF и Excel, 1М',
+      speed: '1,1 сек',
+      contextWindow: '1М',
       cost: '~8К токенов / отчёт',
-      desc: 'Огромное контекстное окно 2M для разбора отчётов маркетплейсов, договоров PDF и таблиц.'
+      desc: 'Огромное контекстное окно 1М для разбора отчётов маркетплейсов, договоров PDF и таблиц.'
     },
     {
-      id: 'deepseek-r1',
-      name: 'DeepSeek V4 Pro / R1',
+      id: 'deepseek-v4-pro',
+      name: 'DeepSeek V4 Pro',
       category: 'text',
       categoryLabel: 'Текст и код',
       badge: 'Цепочка мыслей',
-      speed: '1.4 сек',
-      contextWindow: '128K',
-      tokenPriceHint: '83 ₽ / 304 ₽ за 1М (In/Out)',
+      speed: '1,4 сек',
+      contextWindow: '128К',
       cost: '~5К токенов',
       desc: 'Пошаговое логическое рассуждение для математики, SQL-запросов, алгоритмов и расчётов.'
     },
     {
-      id: 'nano-banana-pro',
-      name: 'Nano Banana Pro',
+      id: 'nano-banana-3',
+      name: 'Nano Banana 3',
       category: 'image',
       categoryLabel: 'Фото и маркетплейсы',
-      badge: 'Топ Ozon / WB / ЯМ',
+      badge: 'Топ Ozon / WB',
       speed: '4 сек',
       contextWindow: '1080×1440',
-      tokenPriceHint: '8,30 ₽ / студийная карточка',
       cost: '20К токенов / карточка',
-      desc: 'Замена фона с фото на смартфоне, студийный свет и рендер продающих карточек 1080×1440.'
+      desc: 'Замена фона на фото со смартфона, студийный свет и рендер продающих карточек 1080×1440 для Ozon, Wildberries и Яндекс Маркета.'
     },
     {
-      id: 'midjourney-v61',
-      name: 'Midjourney v6.1',
+      id: 'midjourney-v9',
+      name: 'Midjourney V9',
       category: 'image',
       categoryLabel: 'Фото и маркетплейсы',
       badge: 'Арт-студия',
       speed: '8 сек',
       contextWindow: '4K Upscale',
-      tokenPriceHint: '10 ₽ / арт-сет',
       cost: '24К токенов / сет',
       desc: 'Кинематографичные постеры, обложки YouTube, брендинг и фотореалистичные концепты.'
     },
     {
-      id: 'flux-2-pro',
-      name: 'Flux 2 Pro',
+      id: 'flux-31',
+      name: 'FLUX 3.1',
       category: 'image',
       categoryLabel: 'Фото и маркетплейсы',
       badge: 'Точная типографика',
-      speed: '5 сек',
+      speed: '3 сек',
       contextWindow: '2K Canvas',
-      tokenPriceHint: '6,60 ₽ / креатив',
       cost: '16К токенов / креатив',
       desc: 'Безупречная кириллица и надписи на баннерах, упаковках и рекламных креативах.'
     },
     {
-      id: 'imagen-4',
-      name: 'Imagen 4',
+      id: 'kling-image-40',
+      name: 'Kling Image 4.0',
       category: 'image',
       categoryLabel: 'Фото и маркетплейсы',
       badge: 'Фотореализм',
       speed: '5 сек',
       contextWindow: '2K HDR',
-      tokenPriceHint: '6,60 ₽ / кадр',
       cost: '16К токенов / кадр',
       desc: 'Высокая детализация кожи, фактур ткани и предметной съёмки без артефактов.'
     },
@@ -287,68 +278,62 @@
       categoryLabel: 'Видео и анимация',
       badge: 'Видео + звук',
       speed: '24 сек',
-      contextWindow: 'Full HD + Audio',
-      tokenPriceHint: '45 ₽ / ролик со звуком',
+      contextWindow: '1080p + звук',
       cost: '110К токенов / ролик',
       desc: 'Генерация горизонтальных и вертикальных роликов со встроенным саунд-дизайном и физикой.'
     },
     {
-      id: 'kling-26',
-      name: 'Kling 2.6',
+      id: 'kling-40',
+      name: 'Kling 4.0',
       category: 'video',
       categoryLabel: 'Видео и анимация',
-      badge: 'Для Shorts / Reels',
+      badge: 'Видео + звук',
       speed: '18 сек',
-      contextWindow: 'Full HD',
-      tokenPriceHint: '39 ₽ / ролик',
+      contextWindow: '1080p + звук',
       cost: '95К токенов / ролик',
-      desc: 'Плавная динамика камеры и оживление фото товаров или портретов под вертикальный формат.'
+      desc: 'Плавная динамика камеры, звук и оживление фото товаров или портретов под вертикальный формат.'
     },
     {
-      id: 'seedance-25',
-      name: 'Seedance 2.5',
+      id: 'seedance-26',
+      name: 'Seedance 2.6',
       category: 'video',
       categoryLabel: 'Видео и анимация',
       badge: 'Динамика сцен',
       speed: '19 сек',
-      contextWindow: 'Full HD',
-      tokenPriceHint: '39 ₽ / ролик',
+      contextWindow: '1080p',
       cost: '95К токенов / ролик',
       desc: 'Стабильные персонажи в движении, рекламные пролёты и быстрый монтаж историй.'
     },
     {
-      id: 'runway-gen4',
-      name: 'Runway Gen-4',
+      id: 'runway-gen45',
+      name: 'Runway Gen-4.5',
       category: 'video',
       categoryLabel: 'Видео и анимация',
       badge: 'Режиссёрский контроль',
       speed: '22 сек',
-      contextWindow: 'Full HD',
-      tokenPriceHint: '45 ₽ / ролик',
+      contextWindow: '1080p',
       cost: '110К токенов / ролик',
-      desc: 'Управление траекторией камеры (Camera Brush) и стилизация видеопотока.'
+      desc: 'Управление траекторией камеры (Motion Brush) и стилизация видеопотока.'
     },
     {
-      id: 'suno-v5',
-      name: 'Suno V5',
+      id: 'suno-v6',
+      name: 'Suno v6',
       category: 'audio',
       categoryLabel: 'Аудио и голос',
       badge: 'Музыка и биты',
       speed: '12 сек',
       contextWindow: 'до 4 мин',
-      tokenPriceHint: '13 ₽ / трек',
       cost: '32К токенов / трек',
       desc: 'Полноценные песни на русском, фоновые биты и джинглы для YouTube и рекламы без отчислений.'
     },
     {
-      id: 'elevenlabs',
-      name: 'ElevenLabs',
+      id: 'elevenlabs-v4',
+      name: 'ElevenLabs v4',
       category: 'audio',
       categoryLabel: 'Аудио и голос',
       badge: 'Диктор и чистка звука',
       speed: '3 сек',
-      contextWindow: '48 kHz',
-      tokenPriceHint: '8,30 ₽ / минута',
+      contextWindow: '48 кГц',
       cost: '20К токенов / минута',
       desc: 'Естественная русская озвучка роликов, студийная чистка голоса и клонирование тембра.'
     }
@@ -356,65 +341,65 @@
 
   var TOKEN_PRICING = [
     {
-      name: 'Gemini 3.1 Flash / Haiku / Qwen 3',
-      modelId: 'google/gemini-3.1-flash',
-      context: '1M',
+      name: 'Gemini Helium / DeepSeek V4.1 Flash',
+      modelId: 'google/gemini-helium',
+      context: '1М',
       inputRub: '24 ₽',
       outputRub: '96 ₽',
       sampleCost: '~0,19 ₽ / быстрый чат'
     },
     {
-      name: 'DeepSeek V4 Pro / R1',
+      name: 'DeepSeek V4 Pro',
       modelId: 'deepseek/deepseek-v4-pro',
-      context: '128K',
+      context: '128К',
       inputRub: '83 ₽',
       outputRub: '304 ₽',
       sampleCost: '~0,64 ₽ / SQL и логика'
     },
     {
-      name: 'Claude Sonnet 5.5',
-      modelId: 'anthropic/claude-sonnet-5.5',
-      context: '200K',
+      name: 'Claude Sonnet 5.6',
+      modelId: 'anthropic/claude-sonnet-5.6',
+      context: '1М',
       inputRub: '217 ₽',
       outputRub: '1 088 ₽',
-      sampleCost: '~1,95 ₽ / договор 4K + выжимка 1K'
+      sampleCost: '~1,96 ₽ / договор 4К + выжимка 1К'
     },
     {
-      name: 'ChatGPT 5.5',
-      modelId: 'openai/gpt-5.5',
-      context: '256K',
+      name: 'GPT-6.3 Astra',
+      modelId: 'openai/gpt-6.3-astra',
+      context: '256К',
       inputRub: '217 ₽',
       outputRub: '1 088 ₽',
-      sampleCost: '~1,95 ₽ / код, ТЗ, таблицы'
+      sampleCost: '~1,96 ₽ / код, ТЗ, таблицы'
     },
     {
-      name: 'Gemini 3.1 Pro',
-      modelId: 'google/gemini-3.1-pro',
-      context: '2M',
+      name: 'Gemini 4 Neon',
+      modelId: 'google/gemini-4-neon',
+      context: '1М',
       inputRub: '435 ₽',
       outputRub: '2 176 ₽',
-      sampleCost: '~3,92 ₽ / большой PDF-отчёт'
+      sampleCost: '~3,92 ₽ / PDF 4К + выжимка 1К'
     },
     {
-      name: 'Claude Opus 5.5',
-      modelId: 'anthropic/claude-opus-5.5',
-      context: '200K',
+      name: 'Claude Opus 5.6',
+      modelId: 'anthropic/claude-opus-5.6',
+      context: '1М',
       inputRub: '650 ₽',
       outputRub: '3 250 ₽',
       sampleCost: '~5,85 ₽ / сложная архитектура'
     },
     {
-      name: 'Nano Banana Pro (Студийное фото)',
-      modelId: 'google/nano-banana-pro',
+      name: 'Nano Banana 3 (студийное фото)',
+      modelId: 'google/nano-banana-3',
       context: '1080×1440',
       inputRub: 'Фикс.',
       outputRub: '8,30 ₽ / кадр',
       sampleCost: 'Готовая карточка Ozon / WB'
     },
     {
-      name: 'Google Veo 3.1 / Kling 2.6 (Видео + звук)',
+      name: 'Google Veo 3.1 / Kling 4.0 (видео + звук)',
       modelId: 'google/veo-3.1',
-      context: 'Full HD + Audio',
+      context: '1080p + звук',
       inputRub: 'Фикс.',
       outputRub: '45 ₽ / ролик',
       sampleCost: '8 сек видео со звуком'
@@ -424,11 +409,11 @@
   var FAQ_ITEMS = [
     {
       q: 'Нужны ли зарубежные карты или сторонние программы для работы?',
-      a: 'Нет. Платформа NEUROX.AI. Работает напрямую в России через браузер без "обхода" ограничений и без зарубежных карт. Пополнение доступно по СБП (QR за 10 секунд, 0% комиссии), через MIR Pay и картами банков РФ (Мир, Visa, Mastercard), SberPay и T-Pay.'
+      a: 'Нет. NEUROX.AI работает напрямую в России через браузер без «обхода» ограничений и без зарубежных карт. Пополнение доступно через СБП (QR-код за 10 секунд, комиссия 0%), Mir Pay, SberPay, T-Pay, карты банков РФ (Мир, Visa, Mastercard) и по счёту для юрлиц.'
     },
     {
       q: 'Как считается стоимость в рублях за 1М токенов (Input / Output)?',
-      a: 'Вы платите только за фактический объём вычислений: входные токены (ваш промпт, код, загруженный PDF) стоят в 3–5 раз дешевле выходных (генерация ответа). Например, разбор договора на 4 000 токенов + выжимка 1 000 токенов в Claude Sonnet 5.5 стоит ~1,95 ₽.'
+      a: 'Вы платите только за фактический объём вычислений: входные токены (ваш промпт, код, загруженный PDF) стоят в 3–5 раз дешевле выходных (генерация ответа). Например, разбор договора на 4 000 токенов и выжимка на 1 000 токенов в Claude Sonnet 5.6 стоят ~1,96 ₽.'
     },
     {
       q: 'Сгорают ли токены и средства на балансе?',
@@ -440,19 +425,19 @@
     },
     {
       q: 'Как могут оплачивать юридические лица (ООО / ИП) и команды?',
-      a: 'Для бизнеса и команд предусмотрены оплата по безналичному счёту и договору в рублях без валютного контроля, закрывающие документы по ЭДО (УПД/акты), общий корпоративный баланс с лимитами на сотрудников и соблюдение 152-ФЗ.'
+      a: 'Для бизнеса и команд предусмотрены оплата по безналичному счёту и договору в рублях без валютного контроля, закрывающие документы по ЭДО (УПД, акты), общий корпоративный баланс с лимитами на сотрудников и соблюдение 152-ФЗ.'
     },
     {
       q: 'Что даёт промокод автора и как долго он действует?',
-      a: 'Промокод (PROMO_YT, PROMO_VK, PROMO_TG, MOTION15, SELLER15 и др.) начисляет +300К бонусных токенов (300 000 токенов) на бесплатный тест и даёт скидку −15% на первую оплату подписки или пакета Start. Окно активации — 7 дней.'
+      a: 'Промокод (PROMO_YT, PROMO_VK, PROMO_TG, MOTION15, SELLER15 и др.) начисляет +300 000 бонусных токенов на бесплатный тест и даёт скидку 15% на первый месяц подписки или разовый пакет Start. Код действует 7 дней.'
     },
     {
       q: 'Можно ли сравнивать ответы Claude, ChatGPT и Gemini в одном диалоге?',
-      a: 'Да. Внутри одного чата вы в 1 клик переключаете модель между Claude Opus 5.5, ChatGPT 5.5 и Gemini 3.1 Pro без потери контекста, загруженного PDF-отчёта или таблицы.'
+      a: 'Да. Внутри одного чата вы в 1 клик переключаете модель между Claude Opus 5.6, GPT-6.3 Astra и Gemini 4 Neon без потери контекста, загруженного PDF-отчёта или таблицы.'
     },
     {
       q: 'Подходят ли карточки и ролики для Ozon, Wildberries, Яндекс Маркета и рекламы?',
-      a: 'Да. На тарифах Start, Standard и Pro предоставляется коммерческая лицензия на карточки товаров, видео со звуком, дикторскую озвучку ElevenLabs и музыку Suno V5. Физическим лицам отправляется кассовый чек 54-ФЗ.'
+      a: 'Да. На тарифах Start, Standard и Pro предоставляется коммерческая лицензия на карточки товаров, видео со звуком, дикторскую озвучку ElevenLabs v4 и музыку Suno v6. Физическим лицам отправляется кассовый чек по 54-ФЗ.'
     }
   ];
 
@@ -474,7 +459,7 @@
     }
     return {
       code: clean,
-      blogger: 'Партнёрский код ' + clean,
+      blogger: 'Партнёрский код',
       channel: 'Интеграция автора',
       source: 'partner',
       discountPercent: 15,
@@ -680,7 +665,7 @@
     faq: FAQ_ITEMS,
     benchmark: {
       totalMonthly: 8400,
-      rangeText: '7 500 – 9 000 ₽/мес.',
+      rangeText: '7 500–9 000 ₽/мес',
       breakdown: [
         { name: 'ChatGPT Plus', price: 2100 },
         { name: 'Claude Pro', price: 2100 },
@@ -698,7 +683,7 @@
       inn: '7703491028',
       ogrn: '1247700518290',
       address: 'г. Москва, Пресненская наб., д. 12',
-      legalNotice: '© 2026 NEUROX.AI • ООО «Нейрокс Технологии». Информация носит справочный характер и не является публичной офертой по ст. 437 ГК РФ.'
+      legalNotice: '© 2026 NEUROX.AI, ООО «Нейрокс Технологии». Информация носит справочный характер и не является публичной офертой по ст. 437 ГК РФ.'
     },
     normalizePromo: normalizePromo,
     getPromoMeta: getPromoMeta,
