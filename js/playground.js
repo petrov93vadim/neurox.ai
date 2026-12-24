@@ -7,8 +7,6 @@
   var activeChatModel = 'claude';
   var heroMode = window.innerWidth < 768 ? 'mobile' : 'desktop';
   var pgMode = window.innerWidth < 768 ? 'mobile' : 'desktop';
-  var veoPlaying = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  var pgInViewport = true;
   var toastTimer = 0;
 
   var PRESET_MODEL_MAP = {
@@ -379,24 +377,6 @@
     }
   }
 
-  function syncVeoPlayback() {
-    var animEl = document.getElementById('veo-preview-anim');
-    var badgeEl = document.getElementById('veo-status-badge');
-    if (!animEl) {
-      return;
-    }
-    var animSrc = animEl.getAttribute('data-anim-src') || './assets/img/studio/veo-car-loop.webp';
-    var staticSrc = animEl.getAttribute('data-static-src') || './assets/img/studio/veo-keyframe.webp';
-    var shouldAnimate = veoPlaying && activePreset === 'veo' && pgInViewport && !document.hidden;
-    var targetSrc = shouldAnimate ? animSrc : staticSrc;
-    if (animEl.getAttribute('src') !== targetSrc) {
-      animEl.setAttribute('src', targetSrc);
-    }
-    if (badgeEl) {
-      badgeEl.textContent = veoPlaying ? '8 сек, WebP' : 'Пауза, стоп-кадр';
-    }
-  }
-
   function selectPreset(presetId) {
     activePreset = presetId || 'veo';
     var panels = document.querySelectorAll('[data-preset-panel]');
@@ -424,8 +404,6 @@
     if (activeModelLabel) {
       activeModelLabel.textContent = PRESET_MODEL_MAP[activePreset] || 'Google Veo 3.1 / Kling 4.0';
     }
-
-    syncVeoPlayback();
   }
 
   function initBeforeAfter() {
@@ -629,28 +607,6 @@
         }
       });
     }
-
-    var veoToggleBtn = document.getElementById('veo-toggle-btn');
-    if (veoToggleBtn) {
-      veoToggleBtn.textContent = veoPlaying ? 'Пауза' : 'Воспроизвести';
-      veoToggleBtn.addEventListener('click', function () {
-        veoPlaying = !veoPlaying;
-        veoToggleBtn.textContent = veoPlaying ? 'Пауза' : 'Воспроизвести';
-        syncVeoPlayback();
-      });
-    }
-
-    var pgSection = document.getElementById('playground');
-    if (pgSection && 'IntersectionObserver' in window) {
-      var pgObs = new IntersectionObserver(function (entries) {
-        pgInViewport = Boolean(entries[0] && entries[0].isIntersecting);
-        syncVeoPlayback();
-      }, { threshold: 0.02 });
-      pgObs.observe(pgSection);
-    }
-    document.addEventListener('visibilitychange', function () {
-      syncVeoPlayback();
-    });
 
     var copyCodeBtn = document.getElementById('claude-copy-btn');
     if (copyCodeBtn) {
