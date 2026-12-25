@@ -46,8 +46,8 @@
     },
     NEURO15: {
       code: 'NEURO15',
-      blogger: 'Официальный старт NEUROX',
-      channel: 'NEUROX Hub',
+      blogger: 'Официальный старт NeuroX',
+      channel: 'NeuroX Hub',
       source: 'direct',
       discountPercent: 15,
       bonusTokens: 300000,
@@ -409,7 +409,7 @@
   var FAQ_ITEMS = [
     {
       q: 'Нужны ли зарубежные карты или сторонние программы для работы?',
-      a: 'Нет. NEUROX.AI работает напрямую в России через браузер без «обхода» ограничений и без зарубежных карт. Пополнение доступно через СБП (QR-код за 10 секунд, комиссия 0%), Mir Pay, SberPay, T-Pay, карты банков РФ (Мир, Visa, Mastercard) и по счёту для юрлиц.'
+      a: 'Нет. NeuroX.AI работает напрямую в России через браузер без «обхода» ограничений и без зарубежных карт. Пополнение доступно через СБП (QR-код за 10 секунд, комиссия 0%), Mir Pay, SberPay, T-Pay, карты банков РФ (Мир, Visa, Mastercard) и по счёту для юрлиц.'
     },
     {
       q: 'Как считается стоимость в рублях за 1М токенов (Input / Output)?',
@@ -655,7 +655,7 @@
   }
 
   window.NX_CONFIG = {
-    brand: 'NEUROX.AI',
+    brand: 'NeuroX.AI',
     tgBotBase: 'https://t.me/neurox_ai_bot',
     promoRegex: PROMO_REGEX,
     presetPromos: PRESET_PROMOS,
@@ -683,7 +683,7 @@
       inn: '7703491028',
       ogrn: '1247700518290',
       address: 'г. Москва, Пресненская наб., д. 12',
-      legalNotice: '© 2026 NEUROX.AI, ООО «Нейрокс Технологии». Информация носит справочный характер и не является публичной офертой по ст. 437 ГК РФ.'
+      legalNotice: '© 2026 NeuroX.AI, ООО «Нейрокс Технологии». Информация носит справочный характер и не является публичной офертой по ст. 437 ГК РФ.'
     },
     normalizePromo: normalizePromo,
     getPromoMeta: getPromoMeta,

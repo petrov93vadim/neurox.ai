@@ -1,4 +1,4 @@
-name: Deploy NEUROX.AI to GitHub Pages
+name: Deploy NeuroX.AI to GitHub Pages
 
 on:
   push:
