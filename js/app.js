@@ -423,6 +423,14 @@
           window.NX.playground.applyModelsMode('tokens');
         }
 
+        var jumpPreset = this.getAttribute('data-jump-preset');
+        if (jumpPreset && window.NX && window.NX.playground) {
+          window.NX.playground.selectPreset(jumpPreset);
+          if (window.NX.analytics) {
+            window.NX.analytics.track('hero_showcase_jump', { preset: jumpPreset });
+          }
+        }
+
         closeAllOverlays();
 
         var header = document.getElementById('site-header');
