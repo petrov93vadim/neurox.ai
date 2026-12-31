@@ -11,3 +11,9 @@ __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+
+# Local drafts & tooling
+*.docx
+*.mp4
+screenshots/
+
